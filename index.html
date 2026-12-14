@@ -1,49 +1,150 @@
+<!DOCTYPE html>
 <html class="dark" lang="en">
 <head>
     <title>Swapnil Lothe</title>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
+    <meta name="description" content="Swapnil Lothe — Software Engineer & Consultant based in Pune, India. Projects, skills and LeetCode stats."/>
+    <meta name="author" content="Swapnil Lothe"/>
+    <meta property="og:title" content="Swapnil Lothe — Software Engineer"/>
+    <meta property="og:description" content="Software Engineer & Consultant based in Pune, India."/>
+    <meta property="og:type" content="website"/>
     <link rel="stylesheet" href="assets/css/index.css"/>
     <link rel="icon" type="image/x-icon" href="assets/images/user1.png">
-    <script src="index.js"></script>
+    <!-- Mark that JS is on, so reveal-on-scroll only hides content when it can un-hide it. -->
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="index.js" defer></script>
 </head>
 <body class="paper">
 <main>
-    <div class="sections">
-        <section class="main-section">
-            <img src="assets/images/profile.png" alt="Swapnil's picture">
-            <h2 class="user-name">Swapnil Lothe</h2>
-            <h4 class="designation">Software Engineer/Consultant</h4>
-            <p>Hello,</p>
-            <p>Welcome to my landing page,</p>
-            <p>I'm a software engineer and a consultant</p>
-            <p>Currently based in Pune, India.</p>
-            <p> There's nothing much here, checkout the
-                following links for other details.</p>
-            <a href="https://www.linkedin.com/in/swapnillothe/" class="paper-btn">
-                Linkedin
-            </a>
-            <a href="https://github.com/swapnillothe" class="paper-btn">
-                Github
-            </a>
-            <a href="https://leetcode.com/u/swapnillothe" class="paper-btn">
-                Leetcode
-            </a>
-            <a href="assets/docs/resume.pdf" class="paper-btn">
-                Resume
-            </a>
-        </section>
-        <br>
-        <section class="other-section">
-            <div>
-                <h4>Leetcode statastics</h4>
-                <div id="leetcode-stats">
-                    <p>Loading...</p>
-                </div>
+    <!-- ================= HERO ================= -->
+    <section class="hero" data-reveal>
+        <img class="avatar" src="assets/images/profile.png" alt="Swapnil Lothe">
+        <h1 class="user-name">Swapnil Lothe</h1>
+        <h4 class="designation"><span id="tagline">Software Engineer / Consultant</span><span class="caret">|</span></h4>
+        <p class="lead">
+            Hey, I'm Swapnil — a software engineer and consultant based in
+            <strong>Pune, India</strong>. I build pragmatic, well-tested software and
+            enjoy turning messy problems into clean solutions.
+        </p>
+        <div class="links">
+            <a href="https://www.linkedin.com/in/swapnillothe/" class="paper-btn" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/swapnillothe" class="paper-btn" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://leetcode.com/u/swapnillothe" class="paper-btn" target="_blank" rel="noopener">LeetCode</a>
+            <a href="assets/docs/resume.pdf" class="paper-btn" target="_blank" rel="noopener">Résumé</a>
+            <a href="mailto:swapnillothe@gmail.com" class="paper-btn">Email</a>
+        </div>
+    </section>
+
+    <!-- ================= WHAT I DO ================= -->
+    <section class="block" data-reveal>
+        <h2>What I do</h2>
+        <div class="card-grid">
+            <div class="info-card">
+                <h4>🛠️ Build</h4>
+                <p>Design and ship backend services and web apps with a focus on
+                    maintainability and test coverage.</p>
             </div>
-        </section>
-    </div>
+            <div class="info-card">
+                <h4>🤝 Consult</h4>
+                <p>Work alongside teams to untangle legacy systems and raise the bar
+                    on engineering practice.</p>
+            </div>
+            <div class="info-card">
+                <h4>📚 Learn</h4>
+                <p>Always picking up a new tool, language or idea — and sharing what
+                    sticks.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section class="block" data-reveal>
+        <h2>Tech I work with</h2>
+        <!-- TODO: trim this to the stack you actually use day to day -->
+        <div class="tags">
+            <span class="tag">Java</span>
+            <span class="tag">Kotlin</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">Python</span>
+            <span class="tag">Spring Boot</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">React</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Kubernetes</span>
+            <span class="tag">AWS</span>
+            <span class="tag">Git</span>
+            <span class="tag">CI/CD</span>
+        </div>
+    </section>
+
+    <!-- ================= EXPERIENCE (placeholder) ================= -->
+    <section class="block" data-reveal>
+        <h2>Experience</h2>
+        <!-- TODO: fill in real roles, dates and highlights -->
+        <div class="timeline">
+            <div class="timeline-item">
+                <h4>Software Engineer / Consultant</h4>
+                <span class="timeline-meta">Company name · 20XX – Present</span>
+                <p>Short summary of what you own here — the systems you build, the
+                    teams you work with, and one result you're proud of.</p>
+            </div>
+            <div class="timeline-item">
+                <h4>Previous role</h4>
+                <span class="timeline-meta">Company name · 20XX – 20XX</span>
+                <p>A sentence or two on your scope and a concrete achievement.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PROJECTS (placeholder) ================= -->
+    <section class="block" data-reveal>
+        <h2>Selected projects</h2>
+        <!-- TODO: replace with real projects and links -->
+        <div class="card-grid">
+            <a class="info-card project" href="#" target="_blank" rel="noopener">
+                <h4>Project one →</h4>
+                <p>One line on what it does and why it mattered. Add the stack and a
+                    link to the repo or demo.</p>
+            </a>
+            <a class="info-card project" href="#" target="_blank" rel="noopener">
+                <h4>Project two →</h4>
+                <p>Another project worth showing off. Keep it to the impact and the
+                    interesting technical bit.</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- ================= LEETCODE ================= -->
+    <section class="block" data-reveal>
+        <h2>LeetCode stats</h2>
+        <div id="leetcode-stats" class="stats">
+            <p class="stat-loading">Loading…</p>
+        </div>
+    </section>
+
+    <footer class="site-footer" data-reveal>
+        <p>Made with ✍️ &amp; a bit of JavaScript · <a href="mailto:swapnillothe@gmail.com">swapnillothe@gmail.com</a></p>
+    </footer>
 </main>
+<!-- Reveal-on-scroll lives here (inline) so content is never trapped hidden if index.js fails to load. -->
+<script>
+(function () {
+    var items = document.querySelectorAll('[data-reveal]');
+    var showAll = function () { items.forEach(function (i) { i.classList.add('revealed'); }); };
+    if (!('IntersectionObserver' in window)) { showAll(); return; }
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) { entry.target.classList.add('revealed'); io.unobserve(entry.target); }
+        });
+    }, { threshold: 0.12 });
+    items.forEach(function (i) { io.observe(i); });
+    // Failsafe: if anything is still hidden a moment after load, just show it.
+    window.addEventListener('load', function () { setTimeout(showAll, 1500); });
+})();
+</script>
 </body>
 </html>

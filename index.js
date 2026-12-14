@@ -1,123 +1,101 @@
-function getRandomPosition(max) {
-    return Math.floor(Math.random() * max);
-}
+// ---------------------------------------------------------------------------
+// Swapnil Lothe — portfolio landing page
+// Client-side only. (The previous version accidentally included an Express
+// server here, which threw `require is not defined` in the browser and stopped
+// the LeetCode stats from ever loading.)
+// ---------------------------------------------------------------------------
 
-function getRandomPosition2(max) {
-    const screenWidth = window.innerWidth;
-    return Math.floor(((Math.random() * max) % screenWidth / 2) + screenWidth / 2);
-}
+const el = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.innerText = text;
+    return node;
+};
 
-function getRandomSize() {
-    return Math.floor(Math.random() * 40) + 20; // Sizes between 20px and 60px
-}
+// (Reveal-on-scroll is handled by a small inline script in index.html so the
+// page is never stuck hidden if this file fails to load.)
 
-function getRandomRotation() {
-    return Math.random() * 2 - 1; // Random rotation factor
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-    const body = document.body;
-    const names = [
-        // "Software developer", "Equal experts", "Thoughtworks"
+// --- Rotating tagline ------------------------------------------------------
+function initTyping() {
+    const target = document.getElementById('tagline');
+    if (!target) return;
+    const phrases = [
+        'Software Engineer / Consultant',
+        'Problem solver',
+        'Lifelong learner',
+        'Clean-code advocate',
     ];
+    let p = 0, c = 0, deleting = false;
+    const tick = () => {
+        const word = phrases[p];
+        c += deleting ? -1 : 1;
+        target.textContent = word.slice(0, c);
+        let delay = deleting ? 45 : 90;
+        if (!deleting && c === word.length) { delay = 1600; deleting = true; }
+        else if (deleting && c === 0) { deleting = false; p = (p + 1) % phrases.length; delay = 350; }
+        setTimeout(tick, delay);
+    };
+    tick();
+}
 
-    const screenWidth = window.innerWidth;
-    const screenHeight = window.innerHeight;
+// --- LeetCode stats --------------------------------------------------------
+const DIFF_ORDER = ['Easy', 'Medium', 'Hard'];
 
-    names.forEach(name => {
-        const nameElement = document.createElement("div");
-        nameElement.classList.add("name");
-        nameElement.textContent = name;
-
-        const size = getRandomSize();
-        nameElement.style.fontSize = `${size}px`;
-        nameElement.style.top = `${getRandomPosition(screenHeight - size)}px`;
-        nameElement.style.left = `${getRandomPosition2(screenWidth - size)}px`;
-        nameElement.style.setProperty('--random-rotation', getRandomRotation());
-
-        body.appendChild(nameElement);
-    });
-});
-
-const pTag = (text, className) => {
-    const p = document.createElement('p');
-    p.innerText = text
-    p.className = className
-    return p
+function statCard(difficulty, count, total) {
+    const card = el('div', `stat-card ${difficulty.toLowerCase()}`);
+    card.appendChild(el('span', 'stat-count', String(count)));
+    card.appendChild(el('span', 'stat-label', difficulty));
+    if (total) {
+        const bar = el('div', 'stat-bar');
+        const fill = el('div', 'stat-bar-fill');
+        requestAnimationFrame(() => {
+            fill.style.width = Math.min(100, Math.round((count / total) * 100)) + '%';
+        });
+        bar.appendChild(fill);
+        card.appendChild(bar);
+    }
+    return card;
 }
 
 function fillLeetCodeStats() {
-    fetch("https://proxy-sl.vercel.app/api/leetcode")
+    const container = document.getElementById('leetcode-stats');
+    if (!container) return;
+    fetch('https://proxy-sl.vercel.app/api/leetcode')
         .then(response => response.json())
         .then(({ data }) => data.matchedUser.submitStats.acSubmissionNum)
         .then(stats => {
-            const statsElement = document.getElementById("leetcode-stats");
-            statsElement.innerHTML = "";
-            const solved = stats.find(({ difficulty }) => difficulty === 'All').count
+            container.innerHTML = '';
+            const solved = (stats.find(s => s.difficulty === 'All') || {}).count || 0;
             const TARGET = 10;
-            statsElement.appendChild(pTag(`Target: ${Math.round((solved / TARGET) + 1) * TARGET} problems`, 'target'))
-            stats.forEach(({ difficulty, count }) => {
-                statsElement.appendChild(pTag(`${difficulty}: ${count} problems solved`, difficulty.toLowerCase()))
+            const target = Math.round((solved / TARGET) + 1) * TARGET;
+
+            const summary = el('div', 'stat-summary');
+            summary.appendChild(el('span', 'stat-summary-num', String(solved)));
+            summary.appendChild(el('span', 'stat-summary-text', 'problems solved'));
+            container.appendChild(summary);
+
+            const grid = el('div', 'stat-grid');
+            DIFF_ORDER.forEach(diff => {
+                const match = stats.find(s => s.difficulty === diff);
+                grid.appendChild(statCard(diff, match ? match.count : 0, solved));
             });
+            container.appendChild(grid);
+
+            container.appendChild(el('p', 'stat-target', `Next target: ${target} problems`));
         })
-        .catch(error => console.error('Error:', error));
-}
-
-// BFF endpoint for Slack notifications
-const express = require('express');
-const app = express();
-app.use(express.json());
-
-// Slack notification endpoint
-app.post('/api/notify-slack', (req, res) => {
-    const serviceCode = process.env.SLACK_SERVICE_CODE;
-    if (!serviceCode) {
-        console.warn('SLACK_SERVICE_CODE environment variable is not set');
-        return res.status(500).json({ error: 'Service configuration error' });
-    }
-
-    fetch(`https://hooks.slack.com/services/${serviceCode}`, {
-        method: 'POST',
-        body: JSON.stringify({ "channel": "#profile", "text": "<@URKEH58HY> Loading profile page" })
-    })
-        .then(response => response.text())
-        .then(() => res.status(200).json({ message: 'Notification sent successfully' }))
         .catch(error => {
-            console.error('Error while notifying slack:', error);
-            res.status(500).json({ error: 'Failed to send notification' });
+            console.error('Error loading LeetCode stats:', error);
+            container.innerHTML = '';
+            container.appendChild(el('p', 'stat-error',
+                'Could not load stats right now — check my profile on LeetCode.'));
         });
-});
-
-// Start the server
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-});
-
-// Update the client-side notifySlack function
-const notifySlack = () => {
-    fetch('/api/notify-slack', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        }
-    })
-        .then(response => response.json())
-        .then(data => {
-            if (data.error) {
-                console.error('Error:', data.error);
-            } else {
-                console.log('Success:', data.message);
-            }
-        })
-        .catch(error => console.error('Error while notifying slack:', error));
 }
 
-const onload = () => {
-    fillLeetCodeStats()
-    notifySlack()
-    console.log('onload')
-}
+// --- Boot ------------------------------------------------------------------
+document.addEventListener('DOMContentLoaded', () => {
+    initTyping();
+    fillLeetCodeStats();
+});
 
-window.onfocus = fillLeetCodeStats;
-window.onload = onload;
+// Refresh the stats when the tab regains focus.
+window.addEventListener('focus', fillLeetCodeStats);
